@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="12" viewBox="0 0 880 12" role="presentation" aria-hidden="true">
+  <line x1="0" y1="6" x2="880" y2="6" stroke="#d1d9e0" stroke-width="1"/>
+  <line x1="0" y1="6" x2="880" y2="6" stroke="#0969da" stroke-width="2" stroke-linecap="round" stroke-dasharray="72 1008" stroke-dashoffset="72">
+    <animate attributeName="stroke-dashoffset" from="72" to="-880" dur="7s" repeatCount="indefinite"/>
+  </line>
+</svg>

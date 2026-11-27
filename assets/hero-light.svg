@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="170" viewBox="0 0 880 170" role="img" aria-label="流年 Liunian">
+  <title>流年 · Liunian</title>
+  <defs>
+    <clipPath id="wipe"><rect x="0" y="100" width="0" height="50"><animate attributeName="width" from="0" to="880" dur="1.4s" begin="0.7s" fill="freeze" calcMode="spline" keySplines="0.3 0 0.2 1" keyTimes="0;1"/></rect></clipPath>
+  </defs>
+  <style>
+    .name { font: 600 54px/1 "Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill: #1f2328; letter-spacing: 1px; animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+    .en   { font: 400 54px/1 "Segoe UI","Helvetica Neue",Arial,sans-serif; fill: #59636e; animation: rise 0.9s cubic-bezier(.2,.7,.2,1) 0.15s both; }
+    .sub  { font: 400 19px/1 "Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill: #59636e; }
+    .mark { fill: #0969da; animation: rise 0.9s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .name,.en,.mark { animation: none; } }
+  </style>
+  <rect class="mark" x="2" y="38" width="4" height="58" rx="2"/>
+  <text class="name" x="22" y="84">流年<tspan class="en" dx="14">Liunian</tspan></text>
+  <g clip-path="url(#wipe)"><text class="sub" x="24" y="132">做 AI 产品，从具体的用户和具体的问题开始</text></g>
+</svg>
