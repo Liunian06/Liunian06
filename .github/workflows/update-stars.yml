@@ -1,0 +1,497 @@
+name: Update star history
+
+on:
+  schedule:
+    # 00:00 UTC is 08:00 in Asia/Shanghai.
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-star-history
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Collect stars and update profile
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require("fs");
+            const path = require("path");
+
+            const owner = context.repo.owner;
+            const workspace = process.env.GITHUB_WORKSPACE || process.cwd();
+            const historyPath = path.join(workspace, "data", "stars-history.csv");
+            const chartPath = path.join(workspace, "assets", "stars-trend.svg");
+            const readmePath = path.join(workspace, "README.md");
+            const statsStart = "<!-- STAR_STATS:START -->";
+            const statsEnd = "<!-- STAR_STATS:END -->";
+            const palette = ["#2563EB", "#CA8A04", "#EA580C", "#65A30D", "#DB2777"];
+            const dashPatterns = ["", "10 6", "8 4 2 4", "2 5", "12 4 2 4"];
+
+            function dateInTimeZone(timeZone) {
+              const parts = new Intl.DateTimeFormat("en-US", {
+                timeZone,
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+              }).formatToParts(new Date());
+              const values = Object.fromEntries(
+                parts
+                  .filter((part) => part.type !== "literal")
+                  .map((part) => [part.type, part.value]),
+              );
+              return `${values.year}-${values.month}-${values.day}`;
+            }
+
+            function xmlEscape(value) {
+              return String(value).replace(/[&<>"']/g, (character) => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&apos;",
+              })[character]);
+            }
+
+            function writeTextAtomic(filePath, content) {
+              fs.mkdirSync(path.dirname(filePath), { recursive: true });
+              const temporaryPath = `${filePath}.${process.pid}.tmp`;
+              fs.writeFileSync(temporaryPath, content, "utf8");
+              fs.renameSync(temporaryPath, filePath);
+            }
+
+            function readHistory(filePath) {
+              if (!fs.existsSync(filePath)) {
+                return [];
+              }
+
+              const lines = fs
+                .readFileSync(filePath, "utf8")
+                .replace(/^\uFEFF/, "")
+                .split(/\r?\n/)
+                .filter((line) => line.length > 0);
+              if (lines.shift() !== "date,repository,stars") {
+                throw new Error("data/stars-history.csv has an unexpected header.");
+              }
+
+              const seen = new Set();
+              return lines.map((line, index) => {
+                const fields = line.split(",");
+                if (fields.length !== 3) {
+                  throw new Error(`Invalid history row at line ${index + 2}.`);
+                }
+                const [date, repository, starsText] = fields;
+                const stars = Number(starsText);
+                const key = `${date}\u0000${repository}`;
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !repository) {
+                  throw new Error(`Invalid history row at line ${index + 2}.`);
+                }
+                if (!Number.isInteger(stars) || stars < 0) {
+                  throw new Error(`Invalid star count at line ${index + 2}.`);
+                }
+                if (seen.has(key)) {
+                  throw new Error(`Duplicate history row for ${repository} on ${date}.`);
+                }
+                seen.add(key);
+                return { date, repository, stars };
+              });
+            }
+
+            function historyCsv(rows) {
+              const lines = ["date,repository,stars"];
+              for (const row of rows) {
+                lines.push(`${row.date},${row.repository},${row.stars}`);
+              }
+              return `${lines.join("\n")}\n`;
+            }
+
+            function snapshotMap(rows) {
+              const snapshots = new Map();
+              for (const row of rows) {
+                if (!snapshots.has(row.date)) {
+                  snapshots.set(row.date, new Map());
+                }
+                snapshots.get(row.date).set(row.repository, row.stars);
+              }
+              return snapshots;
+            }
+
+            function niceCeiling(value) {
+              if (value <= 0) {
+                return 1;
+              }
+              const padded = value * 1.08;
+              const exponent = 10 ** Math.floor(Math.log10(padded));
+              const normalized = padded / exponent;
+              for (const option of [1, 2, 4, 5, 8, 10]) {
+                if (normalized <= option) {
+                  return option * exponent;
+                }
+              }
+              return 10 * exponent;
+            }
+
+            function tickScale(maximum) {
+              const ceiling = niceCeiling(maximum);
+              const divisions = ceiling <= 5
+                ? Math.max(1, Math.round(ceiling))
+                : ceiling % 5 === 0
+                  ? 5
+                  : 4;
+              const ticks = Array.from(
+                { length: divisions + 1 },
+                (_, index) => (ceiling * index) / divisions,
+              );
+              return { ceiling, ticks };
+            }
+
+            function dateTickIndices(length, maximumTicks = 6) {
+              if (length <= maximumTicks) {
+                return Array.from({ length }, (_, index) => index);
+              }
+              return [...new Set(
+                Array.from(
+                  { length: maximumTicks },
+                  (_, index) => Math.round((index * (length - 1)) / (maximumTicks - 1)),
+                ),
+              )];
+            }
+
+            function markerSvg(index, x, y, color, size = 5) {
+              const common = `stroke="${color}" stroke-width="2" fill="#FFFFFF"`;
+              switch (index % 5) {
+                case 1:
+                  return `<rect x="${x - size}" y="${y - size}" width="${size * 2}" height="${size * 2}" ${common}/>`;
+                case 2:
+                  return `<polygon points="${x},${y - size - 1} ${x - size - 1},${y + size} ${x + size + 1},${y + size}" ${common}/>`;
+                case 3:
+                  return `<polygon points="${x},${y - size - 1} ${x - size - 1},${y} ${x},${y + size + 1} ${x + size + 1},${y}" ${common}/>`;
+                case 4:
+                  return `<path d="M ${x - size} ${y} H ${x + size} M ${x} ${y - size} V ${y + size}" stroke="${color}" stroke-width="2.4" fill="none"/>`;
+                default:
+                  return `<circle cx="${x}" cy="${y}" r="${size}" ${common}/>`;
+              }
+            }
+
+            function renderChart(rows, repositories, username) {
+              const snapshots = snapshotMap(rows);
+              const dates = [...snapshots.keys()].sort();
+              const topRepositories = [...repositories]
+                .sort((left, right) => right.stars - left.stars || left.name.localeCompare(right.name))
+                .slice(0, 5);
+              const totals = dates.map((date) =>
+                [...snapshots.get(date).values()].reduce((sum, stars) => sum + stars, 0),
+              );
+
+              const width = 1200;
+              const height = 800;
+              const headerLeft = 80;
+              const plotLeft = 90;
+              const right = 70;
+              const longestLabel = Math.max(
+                0,
+                ...topRepositories.map((repository) => repository.name.length),
+              );
+              const barLeft = Math.min(300, Math.max(150, 55 + longestLabel * 8));
+              const svg = [
+                '<?xml version="1.0" encoding="UTF-8"?>',
+                `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="chart-title chart-description">`,
+                '<title id="chart-title">GitHub Star History</title>',
+                `<desc id="chart-description">Daily star snapshots for public, non-fork repositories owned by ${xmlEscape(username)}.</desc>`,
+                '<rect width="1200" height="800" fill="#FFFFFF"/>',
+                '<style>',
+                'text { font-family: Inter, "Segoe UI", Arial, sans-serif; }',
+                '.title { fill: #111827; font-size: 30px; font-weight: 700; }',
+                '.subtitle { fill: #6B7280; font-size: 15px; }',
+                '.section { fill: #1F2937; font-size: 18px; font-weight: 700; }',
+                '.axis-label { fill: #374151; font-size: 13px; }',
+                '.tick { fill: #4B5563; font-size: 12px; }',
+                '.note { fill: #6B7280; font-size: 13px; }',
+                '.value { fill: #111827; font-size: 14px; font-weight: 700; }',
+                '.grid { stroke: #E5E7EB; stroke-width: 1; }',
+                '.axis { stroke: #9CA3AF; stroke-width: 1.2; }',
+                '</style>',
+                `<text x="${headerLeft}" y="58" class="title">GitHub Star History</text>`,
+                `<text x="${headerLeft}" y="92" class="subtitle">Daily snapshots · public repositories owned by ${xmlEscape(username)} · forks excluded</text>`,
+                `<text x="${width - right}" y="58" text-anchor="end" class="value">${totals.at(-1)} total stars · ${repositories.length} repositories</text>`,
+              ];
+
+              function xPosition(index, panel) {
+                if (dates.length === 1) {
+                  return panel.x + panel.width / 2;
+                }
+                return panel.x + (index * panel.width) / (dates.length - 1);
+              }
+
+              function yPosition(value, panel, ceiling) {
+                return panel.y + panel.height - (value / ceiling) * panel.height;
+              }
+
+              function drawYGrid(panel, maximum) {
+                const scale = tickScale(maximum);
+                for (const tick of scale.ticks) {
+                  const y = yPosition(tick, panel, scale.ceiling);
+                  svg.push(`<line x1="${panel.x}" y1="${y}" x2="${panel.x + panel.width}" y2="${y}" class="grid"/>`);
+                  svg.push(`<text x="${panel.x - 12}" y="${y + 4}" text-anchor="end" class="tick">${tick}</text>`);
+                }
+                svg.push(`<line x1="${panel.x}" y1="${panel.y}" x2="${panel.x}" y2="${panel.y + panel.height}" class="axis"/>`);
+                svg.push(`<line x1="${panel.x}" y1="${panel.y + panel.height}" x2="${panel.x + panel.width}" y2="${panel.y + panel.height}" class="axis"/>`);
+                return scale.ceiling;
+              }
+
+              function drawDateAxis(panel) {
+                for (const index of dateTickIndices(dates.length)) {
+                  const x = xPosition(index, panel);
+                  svg.push(`<line x1="${x}" y1="${panel.y + panel.height}" x2="${x}" y2="${panel.y + panel.height + 6}" class="axis"/>`);
+                  svg.push(`<text x="${x}" y="${panel.y + panel.height + 25}" text-anchor="middle" class="tick">${dates[index]}</text>`);
+                }
+              }
+
+              function linePath(values, panel, ceiling) {
+                let pathData = "";
+                let segmentOpen = false;
+                values.forEach((value, index) => {
+                  if (value === null || value === undefined) {
+                    segmentOpen = false;
+                    return;
+                  }
+                  const command = segmentOpen ? "L" : "M";
+                  pathData += `${command} ${xPosition(index, panel).toFixed(1)} ${yPosition(value, panel, ceiling).toFixed(1)} `;
+                  segmentOpen = true;
+                });
+                return pathData.trim();
+              }
+
+              const totalPanel = {
+                x: plotLeft,
+                y: 165,
+                width: width - plotLeft - right,
+                height: 190,
+              };
+              svg.push(`<text x="${totalPanel.x}" y="142" class="section">Total stars</text>`);
+              svg.push(`<text x="25" y="${totalPanel.y + totalPanel.height / 2}" text-anchor="middle" transform="rotate(-90 25 ${totalPanel.y + totalPanel.height / 2})" class="axis-label">Stars</text>`);
+              const totalCeiling = drawYGrid(totalPanel, Math.max(...totals, 0));
+              drawDateAxis(totalPanel);
+              const totalPath = linePath(totals, totalPanel, totalCeiling);
+              if (dates.length > 1) {
+                svg.push(`<path d="${totalPath}" fill="none" stroke="#1F2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`);
+              }
+              totals.forEach((value, index) => {
+                svg.push(markerSvg(0, xPosition(index, totalPanel), yPosition(value, totalPanel, totalCeiling), "#1F2937", 5));
+              });
+              const lastTotalX = xPosition(dates.length - 1, totalPanel);
+              const lastTotalY = yPosition(totals.at(-1), totalPanel, totalCeiling);
+              const totalNearRight = lastTotalX > width - right - 100;
+              svg.push(`<text x="${lastTotalX + (totalNearRight ? -10 : 10)}" y="${lastTotalY - 12}" text-anchor="${totalNearRight ? "end" : "start"}" class="value">${totals.at(-1)}</text>`);
+
+              if (dates.length === 1) {
+                svg.push(`<text x="${totalPanel.x + totalPanel.width / 2}" y="${totalPanel.y + totalPanel.height - 22}" text-anchor="middle" class="note">Baseline captured. Trend lines will appear after future daily snapshots.</text>`);
+
+                const barPanel = {
+                  x: barLeft,
+                  y: 485,
+                  width: width - barLeft - right,
+                  height: 210,
+                };
+                svg.push(`<text x="${barPanel.x}" y="452" class="section">Top repositories at the baseline snapshot</text>`);
+                const barScale = tickScale(Math.max(...topRepositories.map((repository) => repository.stars), 0));
+                for (const tick of barScale.ticks) {
+                  const x = barPanel.x + (tick / barScale.ceiling) * barPanel.width;
+                  svg.push(`<line x1="${x}" y1="${barPanel.y}" x2="${x}" y2="${barPanel.y + barPanel.height}" class="grid"/>`);
+                  svg.push(`<text x="${x}" y="${barPanel.y + barPanel.height + 24}" text-anchor="middle" class="tick">${tick}</text>`);
+                }
+                svg.push(`<line x1="${barPanel.x}" y1="${barPanel.y}" x2="${barPanel.x}" y2="${barPanel.y + barPanel.height}" class="axis"/>`);
+                svg.push(`<line x1="${barPanel.x}" y1="${barPanel.y + barPanel.height}" x2="${barPanel.x + barPanel.width}" y2="${barPanel.y + barPanel.height}" class="axis"/>`);
+
+                const rowHeight = barPanel.height / Math.max(1, topRepositories.length);
+                const barHeight = Math.min(28, rowHeight * 0.62);
+                topRepositories.forEach((repository, index) => {
+                  const y = barPanel.y + index * rowHeight + (rowHeight - barHeight) / 2;
+                  const barWidth = (repository.stars / barScale.ceiling) * barPanel.width;
+                  svg.push(`<text x="${barPanel.x - 12}" y="${y + barHeight / 2 + 5}" text-anchor="end" class="tick">${xmlEscape(repository.name)}</text>`);
+                  svg.push(`<rect x="${barPanel.x}" y="${y}" width="${barWidth}" height="${barHeight}" fill="${palette[index]}" stroke="#374151" stroke-width="0.8"/>`);
+                  svg.push(`<text x="${barPanel.x + barWidth + 9}" y="${y + barHeight / 2 + 5}" class="axis-label">${repository.stars}</text>`);
+                });
+                svg.push(`<text x="${barPanel.x + barPanel.width / 2}" y="${barPanel.y + barPanel.height + 52}" text-anchor="middle" class="axis-label">Stars</text>`);
+              } else {
+                svg.push(`<text x="${plotLeft}" y="445" class="section">Top 5 repositories by current stars</text>`);
+
+                const legendPositions = [];
+                let legendX = plotLeft;
+                let legendY = 474;
+                for (const [index, repository] of topRepositories.entries()) {
+                  const label = `${repository.name} (${repository.stars})`;
+                  const itemWidth = Math.min(300, 65 + label.length * 7.4);
+                  if (legendX + itemWidth > width - right && legendX > plotLeft) {
+                    legendX = plotLeft;
+                    legendY += 25;
+                  }
+                  legendPositions.push({ x: legendX, y: legendY, label, index });
+                  legendX += itemWidth;
+                }
+                for (const item of legendPositions) {
+                  const color = palette[item.index];
+                  const dash = dashPatterns[item.index];
+                  svg.push(`<line x1="${item.x}" y1="${item.y - 4}" x2="${item.x + 26}" y2="${item.y - 4}" stroke="${color}" stroke-width="2.4"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`);
+                  svg.push(markerSvg(item.index, item.x + 13, item.y - 4, color, 4));
+                  svg.push(`<text x="${item.x + 35}" y="${item.y}" class="tick">${xmlEscape(item.label)}</text>`);
+                }
+
+                const detailPanel = {
+                  x: plotLeft,
+                  y: legendY + 24,
+                  width: width - plotLeft - right,
+                  height: 680 - (legendY + 24),
+                };
+                const series = topRepositories.map((repository) => ({
+                  repository,
+                  values: dates.map((date) => snapshots.get(date).get(repository.name) ?? null),
+                }));
+                const maximum = Math.max(
+                  0,
+                  ...series.flatMap((item) => item.values.filter((value) => value !== null)),
+                );
+                const detailCeiling = drawYGrid(detailPanel, maximum);
+                drawDateAxis(detailPanel);
+                svg.push(`<text x="25" y="${detailPanel.y + detailPanel.height / 2}" text-anchor="middle" transform="rotate(-90 25 ${detailPanel.y + detailPanel.height / 2})" class="axis-label">Stars</text>`);
+                series.forEach((item, index) => {
+                  const color = palette[index];
+                  const dash = dashPatterns[index];
+                  svg.push(`<path d="${linePath(item.values, detailPanel, detailCeiling)}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`);
+                  item.values.forEach((value, dateIndex) => {
+                    if (value !== null) {
+                      svg.push(markerSvg(index, xPosition(dateIndex, detailPanel), yPosition(value, detailPanel, detailCeiling), color, 4));
+                    }
+                  });
+                });
+              }
+
+              svg.push(`<text x="${headerLeft}" y="780" class="note">Source: GitHub REST API · ${dates.length} daily snapshot${dates.length === 1 ? "" : "s"} · Dates use Asia/Shanghai</text>`);
+              svg.push("</svg>");
+              return `${svg.join("\n")}\n`;
+            }
+
+            function statsBlock(username, repositories, rows, snapshotDate) {
+              const totalStars = repositories.reduce((sum, repository) => sum + repository.stars, 0);
+              const topRepositories = [...repositories]
+                .sort((left, right) => right.stars - left.stars || left.name.localeCompare(right.name))
+                .slice(0, 5);
+              const firstSnapshot = rows.map((row) => row.date).sort()[0];
+              const lines = [
+                statsStart,
+                "",
+                `**总 Star 数 · Total stars:** \`${totalStars}\` &nbsp;|&nbsp; **公开项目 · Public repositories:** \`${repositories.length}\``,
+                "",
+                `**更新日期 · Updated:** \`${snapshotDate}\`（北京时间 · Asia/Shanghai）`,
+                "",
+                "| 项目 · Repository | Stars |",
+                "|:---|---:|",
+                ...topRepositories.map(
+                  (repository) => `| [${repository.name}](${repository.url}) | ${repository.stars} |`,
+                ),
+                "",
+                "![GitHub Star 趋势图 · GitHub Star history](./assets/stars-trend.svg)",
+                "",
+                `> 统计范围 · Scope：仅统计 [${username}](https://github.com/${username}) 拥有的公开仓库，排除 Fork；历史记录始于 \`${firstSnapshot}\`。<br>`,
+                `> Public repositories owned by [${username}](https://github.com/${username}), excluding forks. History starts on \`${firstSnapshot}\`.`,
+                "",
+                statsEnd,
+              ];
+              return lines.join("\n");
+            }
+
+            const snapshotDate = dateInTimeZone("Asia/Shanghai");
+            const apiRepositories = await github.paginate(
+              github.rest.repos.listForUser,
+              {
+                username: owner,
+                type: "owner",
+                sort: "full_name",
+                direction: "asc",
+                per_page: 100,
+              },
+            );
+            const repositories = apiRepositories
+              .filter((repository) =>
+                !repository.private
+                && !repository.fork
+                && repository.owner.login.toLowerCase() === owner.toLowerCase(),
+              )
+              .map((repository) => ({
+                name: repository.name,
+                url: repository.html_url,
+                stars: repository.stargazers_count,
+              }))
+              .sort((left, right) => left.name.localeCompare(right.name));
+
+            if (repositories.length === 0) {
+              throw new Error(`No public, non-fork repositories were found for ${owner}.`);
+            }
+            for (const repository of repositories) {
+              if (!Number.isInteger(repository.stars) || repository.stars < 0) {
+                throw new Error(`Invalid star count returned for ${repository.name}.`);
+              }
+            }
+
+            const history = readHistory(historyPath)
+              .filter((row) => row.date !== snapshotDate);
+            history.push(
+              ...repositories.map((repository) => ({
+                date: snapshotDate,
+                repository: repository.name,
+                stars: repository.stars,
+              })),
+            );
+            history.sort((left, right) =>
+              left.date.localeCompare(right.date)
+              || left.repository.localeCompare(right.repository),
+            );
+
+            const readme = fs.readFileSync(readmePath, "utf8");
+            const startIndex = readme.indexOf(statsStart);
+            const endIndex = readme.indexOf(statsEnd);
+            if (startIndex === -1 || endIndex === -1 || endIndex < startIndex) {
+              throw new Error("README.md is missing a valid STAR_STATS managed block.");
+            }
+            const block = statsBlock(owner, repositories, history, snapshotDate);
+            const updatedReadme =
+              readme.slice(0, startIndex)
+              + block
+              + readme.slice(endIndex + statsEnd.length);
+            const chart = renderChart(history, repositories, owner);
+
+            writeTextAtomic(historyPath, historyCsv(history));
+            writeTextAtomic(chartPath, chart);
+            writeTextAtomic(readmePath, updatedReadme);
+
+            const totalStars = repositories.reduce((sum, repository) => sum + repository.stars, 0);
+            core.info(
+              `Recorded ${repositories.length} public, non-fork repositories and ${totalStars} total stars for ${snapshotDate}.`,
+            );
+
+      - name: Commit updated history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md data/stars-history.csv assets/stars-trend.svg
+          if git diff --cached --quiet; then
+            echo "Star history is already current."
+            exit 0
+          fi
+          git commit -m "chore: update GitHub star history"
+          git push origin HEAD:main
