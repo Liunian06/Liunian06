@@ -57,22 +57,22 @@ I'm Liunian. I tend to start from something small and concrete: a lecture deck n
 
 <!-- STAR_STATS:START -->
 
-**总 Star 数 · Total stars:** `717` &nbsp;|&nbsp; **公开项目 · Public repositories:** `24`
+**总 Star 数 · Total stars:** `1175` &nbsp;|&nbsp; **公开项目 · Public repositories:** `31`
 
-**更新日期 · Updated:** `2026-08-10`（北京时间 · Asia/Shanghai）
+**更新日期 · Updated:** `2026-11-27`（北京时间 · Asia/Shanghai）
 
 | 项目 · Repository | Stars |
 |:---|---:|
-| [ko-lesson](https://github.com/Liunian06/ko-lesson) | 462 |
-| [FlutterCppWangWangPhone](https://github.com/Liunian06/FlutterCppWangWangPhone) | 111 |
-| [GradeInquiry4SZU](https://github.com/Liunian06/GradeInquiry4SZU) | 87 |
-| [LNChat](https://github.com/Liunian06/LNChat) | 15 |
-| [XSJDeveloperGuide](https://github.com/Liunian06/XSJDeveloperGuide) | 14 |
+| [ko-lesson](https://github.com/Liunian06/ko-lesson) | 748 |
+| [FlutterCppWangWangPhone](https://github.com/Liunian06/FlutterCppWangWangPhone) | 173 |
+| [GradeInquiry4SZU](https://github.com/Liunian06/GradeInquiry4SZU) | 97 |
+| [study-buddy](https://github.com/Liunian06/study-buddy) | 39 |
+| [XSJDeveloperGuide](https://github.com/Liunian06/XSJDeveloperGuide) | 23 |
 
 ![GitHub Star 趋势图 · GitHub Star history](./assets/stars-trend.svg)
 
-> 统计范围 · Scope：仅统计 [Liunian06](https://github.com/Liunian06) 拥有的公开仓库，排除 Fork；历史记录始于 `2026-08-10`。<br>
-> Public repositories owned by [Liunian06](https://github.com/Liunian06), excluding forks. History starts on `2026-08-10`.
+> 统计范围 · Scope：仅统计 [Liunian06](https://github.com/Liunian06) 拥有的公开仓库，排除 Fork；历史记录始于 `2026-11-27`。<br>
+> Public repositories owned by [Liunian06](https://github.com/Liunian06), excluding forks. History starts on `2026-11-27`.
 
 <!-- STAR_STATS:END -->
 
