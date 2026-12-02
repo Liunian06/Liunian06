@@ -17,7 +17,7 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 </style>
 <text x="80" y="58" class="title">GitHub Star History</text>
 <text x="80" y="92" class="subtitle">Daily snapshots · public repositories owned by Liunian06 · forks excluded</text>
-<text x="1130" y="58" text-anchor="end" class="value">1194 total stars · 31 repositories</text>
+<text x="1130" y="58" text-anchor="end" class="value">1202 total stars · 31 repositories</text>
 <text x="90" y="142" class="section">Total stars</text>
 <text x="25" y="260" text-anchor="middle" transform="rotate(-90 25 260)" class="axis-label">Stars</text>
 <line x1="90" y1="355" x2="1130" y2="355" class="grid"/>
@@ -36,25 +36,28 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 <line x1="90" y1="355" x2="1130" y2="355" class="axis"/>
 <line x1="90" y1="355" x2="90" y2="361" class="axis"/>
 <text x="90" y="380" text-anchor="middle" class="tick">2026-11-27</text>
-<line x1="350" y1="355" x2="350" y2="361" class="axis"/>
-<text x="350" y="380" text-anchor="middle" class="tick">2026-11-28</text>
-<line x1="610" y1="355" x2="610" y2="361" class="axis"/>
-<text x="610" y="380" text-anchor="middle" class="tick">2026-11-29</text>
-<line x1="870" y1="355" x2="870" y2="361" class="axis"/>
-<text x="870" y="380" text-anchor="middle" class="tick">2026-11-30</text>
+<line x1="298" y1="355" x2="298" y2="361" class="axis"/>
+<text x="298" y="380" text-anchor="middle" class="tick">2026-11-28</text>
+<line x1="506" y1="355" x2="506" y2="361" class="axis"/>
+<text x="506" y="380" text-anchor="middle" class="tick">2026-11-29</text>
+<line x1="714" y1="355" x2="714" y2="361" class="axis"/>
+<text x="714" y="380" text-anchor="middle" class="tick">2026-11-30</text>
+<line x1="922" y1="355" x2="922" y2="361" class="axis"/>
+<text x="922" y="380" text-anchor="middle" class="tick">2026-12-01</text>
 <line x1="1130" y1="355" x2="1130" y2="361" class="axis"/>
-<text x="1130" y="380" text-anchor="middle" class="tick">2026-12-01</text>
-<path d="M 90.0 243.4 L 350.0 243.1 L 610.0 242.7 L 870.0 242.2 L 1130.0 241.6" fill="none" stroke="#1F2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1130" y="380" text-anchor="middle" class="tick">2026-12-03</text>
+<path d="M 90.0 243.4 L 298.0 243.1 L 506.0 242.7 L 714.0 242.2 L 922.0 241.6 L 1130.0 240.8" fill="none" stroke="#1F2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="90" cy="243.375" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
-<circle cx="350" cy="243.09" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
-<circle cx="610" cy="242.71" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
-<circle cx="870" cy="242.235" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
-<circle cx="1130" cy="241.57" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
-<text x="1120" y="229.57" text-anchor="end" class="value">1194</text>
+<circle cx="298" cy="243.09" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
+<circle cx="506" cy="242.71" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
+<circle cx="714" cy="242.235" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
+<circle cx="922" cy="241.57" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
+<circle cx="1130" cy="240.81" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
+<text x="1120" y="228.81" text-anchor="end" class="value">1202</text>
 <text x="90" y="445" class="section">Top 5 repositories by current stars</text>
 <line x1="90" y1="470" x2="116" y2="470" stroke="#2563EB" stroke-width="2.4"/>
 <circle cx="103" cy="470" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
-<text x="125" y="474" class="tick">ko-lesson (758)</text>
+<text x="125" y="474" class="tick">ko-lesson (763)</text>
 <line x1="266" y1="470" x2="292" y2="470" stroke="#CA8A04" stroke-width="2.4" stroke-dasharray="10 6"/>
 <rect x="275" y="466" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
 <text x="301" y="474" class="tick">FlutterCppWangWangPhone (175)</text>
@@ -63,7 +66,7 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 <text x="580.6" y="474" class="tick">GradeInquiry4SZU (97)</text>
 <line x1="766" y1="470" x2="792" y2="470" stroke="#65A30D" stroke-width="2.4" stroke-dasharray="2 5"/>
 <polygon points="779,465 774,470 779,475 784,470" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
-<text x="801" y="474" class="tick">study-buddy (45)</text>
+<text x="801" y="474" class="tick">study-buddy (48)</text>
 <line x1="90" y1="495" x2="116" y2="495" stroke="#DB2777" stroke-width="2.4" stroke-dasharray="12 4 2 4"/>
 <path d="M 99 495 H 107 M 103 491 V 499" stroke="#DB2777" stroke-width="2.4" fill="none"/>
 <text x="125" y="499" class="tick">XSJDeveloperGuide (23)</text>
@@ -83,44 +86,51 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 <line x1="90" y1="680" x2="1130" y2="680" class="axis"/>
 <line x1="90" y1="680" x2="90" y2="686" class="axis"/>
 <text x="90" y="705" text-anchor="middle" class="tick">2026-11-27</text>
-<line x1="350" y1="680" x2="350" y2="686" class="axis"/>
-<text x="350" y="705" text-anchor="middle" class="tick">2026-11-28</text>
-<line x1="610" y1="680" x2="610" y2="686" class="axis"/>
-<text x="610" y="705" text-anchor="middle" class="tick">2026-11-29</text>
-<line x1="870" y1="680" x2="870" y2="686" class="axis"/>
-<text x="870" y="705" text-anchor="middle" class="tick">2026-11-30</text>
+<line x1="298" y1="680" x2="298" y2="686" class="axis"/>
+<text x="298" y="705" text-anchor="middle" class="tick">2026-11-28</text>
+<line x1="506" y1="680" x2="506" y2="686" class="axis"/>
+<text x="506" y="705" text-anchor="middle" class="tick">2026-11-29</text>
+<line x1="714" y1="680" x2="714" y2="686" class="axis"/>
+<text x="714" y="705" text-anchor="middle" class="tick">2026-11-30</text>
+<line x1="922" y1="680" x2="922" y2="686" class="axis"/>
+<text x="922" y="705" text-anchor="middle" class="tick">2026-12-01</text>
 <line x1="1130" y1="680" x2="1130" y2="686" class="axis"/>
-<text x="1130" y="705" text-anchor="middle" class="tick">2026-12-01</text>
+<text x="1130" y="705" text-anchor="middle" class="tick">2026-12-03</text>
 <text x="25" y="601.5" text-anchor="middle" transform="rotate(-90 25 601.5)" class="axis-label">Stars</text>
-<path d="M 90.0 562.6 L 350.0 562.3 L 610.0 561.8 L 870.0 561.5 L 1130.0 561.0" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 90.0 562.6 L 298.0 562.3 L 506.0 561.8 L 714.0 561.5 L 922.0 561.0 L 1130.0 560.2" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="90" cy="562.564" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
-<circle cx="350" cy="562.25" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
-<circle cx="610" cy="561.779" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
-<circle cx="870" cy="561.465" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
-<circle cx="1130" cy="560.994" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
-<path d="M 90.0 652.8 L 350.0 652.8 L 610.0 652.8 L 870.0 652.8 L 1130.0 652.5" fill="none" stroke="#CA8A04" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<circle cx="298" cy="562.25" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
+<circle cx="506" cy="561.779" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
+<circle cx="714" cy="561.465" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
+<circle cx="922" cy="560.994" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
+<circle cx="1130" cy="560.2090000000001" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
+<path d="M 90.0 652.8 L 298.0 652.8 L 506.0 652.8 L 714.0 652.8 L 922.0 652.5 L 1130.0 652.5" fill="none" stroke="#CA8A04" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
 <rect x="86" y="648.839" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
-<rect x="346" y="648.839" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
-<rect x="606" y="648.839" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
-<rect x="866" y="648.839" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
+<rect x="294" y="648.839" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
+<rect x="502" y="648.839" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
+<rect x="710" y="648.839" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
+<rect x="918" y="648.525" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
 <rect x="1126" y="648.525" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
-<path d="M 90.0 664.8 L 350.0 664.8 L 610.0 664.8 L 870.0 664.8 L 1130.0 664.8" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 4 2 4"/>
+<path d="M 90.0 664.8 L 298.0 664.8 L 506.0 664.8 L 714.0 664.8 L 922.0 664.8 L 1130.0 664.8" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 4 2 4"/>
 <polygon points="90,659.771 85,668.771 95,668.771" stroke="#EA580C" stroke-width="2" fill="#FFFFFF"/>
-<polygon points="350,659.771 345,668.771 355,668.771" stroke="#EA580C" stroke-width="2" fill="#FFFFFF"/>
-<polygon points="610,659.771 605,668.771 615,668.771" stroke="#EA580C" stroke-width="2" fill="#FFFFFF"/>
-<polygon points="870,659.771 865,668.771 875,668.771" stroke="#EA580C" stroke-width="2" fill="#FFFFFF"/>
+<polygon points="298,659.771 293,668.771 303,668.771" stroke="#EA580C" stroke-width="2" fill="#FFFFFF"/>
+<polygon points="506,659.771 501,668.771 511,668.771" stroke="#EA580C" stroke-width="2" fill="#FFFFFF"/>
+<polygon points="714,659.771 709,668.771 719,668.771" stroke="#EA580C" stroke-width="2" fill="#FFFFFF"/>
+<polygon points="922,659.771 917,668.771 927,668.771" stroke="#EA580C" stroke-width="2" fill="#FFFFFF"/>
 <polygon points="1130,659.771 1125,668.771 1135,668.771" stroke="#EA580C" stroke-width="2" fill="#FFFFFF"/>
-<path d="M 90.0 673.9 L 350.0 673.9 L 610.0 673.7 L 870.0 673.2 L 1130.0 672.9" fill="none" stroke="#65A30D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<path d="M 90.0 673.9 L 298.0 673.9 L 506.0 673.7 L 714.0 673.2 L 922.0 672.9 L 1130.0 672.5" fill="none" stroke="#65A30D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
 <polygon points="90,668.877 85,673.877 90,678.877 95,673.877" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
-<polygon points="350,668.877 345,673.877 350,678.877 355,673.877" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
-<polygon points="610,668.72 605,673.72 610,678.72 615,673.72" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
-<polygon points="870,668.249 865,673.249 870,678.249 875,673.249" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
-<polygon points="1130,667.935 1125,672.935 1130,677.935 1135,672.935" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
-<path d="M 90.0 676.4 L 350.0 676.4 L 610.0 676.4 L 870.0 676.4 L 1130.0 676.4" fill="none" stroke="#DB2777" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 4 2 4"/>
+<polygon points="298,668.877 293,673.877 298,678.877 303,673.877" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
+<polygon points="506,668.72 501,673.72 506,678.72 511,673.72" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
+<polygon points="714,668.249 709,673.249 714,678.249 719,673.249" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
+<polygon points="922,667.935 917,672.935 922,677.935 927,672.935" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
+<polygon points="1130,667.464 1125,672.464 1130,677.464 1135,672.464" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
+<path d="M 90.0 676.4 L 298.0 676.4 L 506.0 676.4 L 714.0 676.4 L 922.0 676.4 L 1130.0 676.4" fill="none" stroke="#DB2777" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 4 2 4"/>
 <path d="M 86 676.389 H 94 M 90 672.389 V 680.389" stroke="#DB2777" stroke-width="2.4" fill="none"/>
-<path d="M 346 676.389 H 354 M 350 672.389 V 680.389" stroke="#DB2777" stroke-width="2.4" fill="none"/>
-<path d="M 606 676.389 H 614 M 610 672.389 V 680.389" stroke="#DB2777" stroke-width="2.4" fill="none"/>
-<path d="M 866 676.389 H 874 M 870 672.389 V 680.389" stroke="#DB2777" stroke-width="2.4" fill="none"/>
+<path d="M 294 676.389 H 302 M 298 672.389 V 680.389" stroke="#DB2777" stroke-width="2.4" fill="none"/>
+<path d="M 502 676.389 H 510 M 506 672.389 V 680.389" stroke="#DB2777" stroke-width="2.4" fill="none"/>
+<path d="M 710 676.389 H 718 M 714 672.389 V 680.389" stroke="#DB2777" stroke-width="2.4" fill="none"/>
+<path d="M 918 676.389 H 926 M 922 672.389 V 680.389" stroke="#DB2777" stroke-width="2.4" fill="none"/>
 <path d="M 1126 676.389 H 1134 M 1130 672.389 V 680.389" stroke="#DB2777" stroke-width="2.4" fill="none"/>
-<text x="80" y="780" class="note">Source: GitHub REST API · 5 daily snapshots · Dates use Asia/Shanghai</text>
+<text x="80" y="780" class="note">Source: GitHub REST API · 6 daily snapshots · Dates use Asia/Shanghai</text>
 </svg>
