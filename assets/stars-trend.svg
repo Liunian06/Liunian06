@@ -17,7 +17,7 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 </style>
 <text x="80" y="58" class="title">GitHub Star History</text>
 <text x="80" y="92" class="subtitle">Daily snapshots · public repositories owned by Liunian06 · forks excluded</text>
-<text x="1130" y="58" text-anchor="end" class="value">1207 total stars · 31 repositories</text>
+<text x="1130" y="58" text-anchor="end" class="value">1208 total stars · 31 repositories</text>
 <text x="90" y="142" class="section">Total stars</text>
 <text x="25" y="260" text-anchor="middle" transform="rotate(-90 25 260)" class="axis-label">Stars</text>
 <line x1="90" y1="355" x2="1130" y2="355" class="grid"/>
@@ -46,19 +46,19 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 <text x="956.6666666666666" y="380" text-anchor="middle" class="tick">2026-12-03</text>
 <line x1="1130" y1="355" x2="1130" y2="361" class="axis"/>
 <text x="1130" y="380" text-anchor="middle" class="tick">2026-12-04</text>
-<path d="M 90.0 243.4 L 263.3 243.1 L 436.7 242.7 L 610.0 242.2 L 783.3 241.6 L 956.7 240.8 L 1130.0 240.3" fill="none" stroke="#1F2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 90.0 243.4 L 263.3 243.1 L 436.7 242.7 L 610.0 242.2 L 783.3 241.6 L 956.7 240.8 L 1130.0 240.2" fill="none" stroke="#1F2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="90" cy="243.375" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="263.33333333333337" cy="243.09" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="436.6666666666667" cy="242.71" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="610" cy="242.235" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="783.3333333333334" cy="241.57" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="956.6666666666666" cy="240.81" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
-<circle cx="1130" cy="240.33499999999998" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
-<text x="1120" y="228.33499999999998" text-anchor="end" class="value">1207</text>
+<circle cx="1130" cy="240.24" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
+<text x="1120" y="228.24" text-anchor="end" class="value">1208</text>
 <text x="90" y="445" class="section">Top 5 repositories by current stars</text>
 <line x1="90" y1="470" x2="116" y2="470" stroke="#2563EB" stroke-width="2.4"/>
 <circle cx="103" cy="470" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
-<text x="125" y="474" class="tick">ko-lesson (766)</text>
+<text x="125" y="474" class="tick">ko-lesson (767)</text>
 <line x1="266" y1="470" x2="292" y2="470" stroke="#CA8A04" stroke-width="2.4" stroke-dasharray="10 6"/>
 <rect x="275" y="466" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
 <text x="301" y="474" class="tick">FlutterCppWangWangPhone (176)</text>
@@ -98,14 +98,14 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 <line x1="1130" y1="680" x2="1130" y2="686" class="axis"/>
 <text x="1130" y="705" text-anchor="middle" class="tick">2026-12-04</text>
 <text x="25" y="601.5" text-anchor="middle" transform="rotate(-90 25 601.5)" class="axis-label">Stars</text>
-<path d="M 90.0 562.6 L 263.3 562.3 L 436.7 561.8 L 610.0 561.5 L 783.3 561.0 L 956.7 560.2 L 1130.0 559.7" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 90.0 562.6 L 263.3 562.3 L 436.7 561.8 L 610.0 561.5 L 783.3 561.0 L 956.7 560.2 L 1130.0 559.6" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="90" cy="562.564" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="263.33333333333337" cy="562.25" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="436.6666666666667" cy="561.779" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="610" cy="561.465" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="783.3333333333334" cy="560.994" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="956.6666666666666" cy="560.2090000000001" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
-<circle cx="1130" cy="559.738" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
+<circle cx="1130" cy="559.581" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
 <path d="M 90.0 652.8 L 263.3 652.8 L 436.7 652.8 L 610.0 652.8 L 783.3 652.5 L 956.7 652.5 L 1130.0 652.4" fill="none" stroke="#CA8A04" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
 <rect x="86" y="648.839" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
 <rect x="259.33333333333337" y="648.839" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
