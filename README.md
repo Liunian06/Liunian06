@@ -57,13 +57,13 @@ I'm Liunian. I tend to start from something small and concrete: a lecture deck n
 
 <!-- STAR_STATS:START -->
 
-**总 Star 数 · Total stars:** `1208` &nbsp;|&nbsp; **公开项目 · Public repositories:** `31`
+**总 Star 数 · Total stars:** `1210` &nbsp;|&nbsp; **公开项目 · Public repositories:** `31`
 
-**更新日期 · Updated:** `2026-12-04`（北京时间 · Asia/Shanghai）
+**更新日期 · Updated:** `2026-12-05`（北京时间 · Asia/Shanghai）
 
 | 项目 · Repository | Stars |
 |:---|---:|
-| [ko-lesson](https://github.com/Liunian06/ko-lesson) | 767 |
+| [ko-lesson](https://github.com/Liunian06/ko-lesson) | 768 |
 | [FlutterCppWangWangPhone](https://github.com/Liunian06/FlutterCppWangWangPhone) | 176 |
 | [GradeInquiry4SZU](https://github.com/Liunian06/GradeInquiry4SZU) | 97 |
 | [study-buddy](https://github.com/Liunian06/study-buddy) | 49 |
