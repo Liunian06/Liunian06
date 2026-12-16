@@ -17,7 +17,7 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 </style>
 <text x="80" y="58" class="title">GitHub Star History</text>
 <text x="80" y="92" class="subtitle">Daily snapshots · public repositories owned by Liunian06 · forks excluded</text>
-<text x="1130" y="58" text-anchor="end" class="value">1289 total stars · 32 repositories</text>
+<text x="1130" y="58" text-anchor="end" class="value">1296 total stars · 32 repositories</text>
 <text x="90" y="142" class="section">Total stars</text>
 <text x="25" y="260" text-anchor="middle" transform="rotate(-90 25 260)" class="axis-label">Stars</text>
 <line x1="90" y1="355" x2="1130" y2="355" class="grid"/>
@@ -46,7 +46,7 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 <text x="946.4705882352941" y="380" text-anchor="middle" class="tick">2026-12-12</text>
 <line x1="1130" y1="355" x2="1130" y2="361" class="axis"/>
 <text x="1130" y="380" text-anchor="middle" class="tick">2026-12-16</text>
-<path d="M 90.0 243.4 L 151.2 243.1 L 212.4 242.7 L 273.5 242.2 L 334.7 241.6 L 395.9 240.8 L 457.1 240.2 L 518.2 240.1 L 579.4 240.0 L 640.6 239.9 L 701.8 239.2 L 762.9 238.3 L 824.1 236.5 L 885.3 235.7 L 946.5 235.2 L 1007.6 234.5 L 1068.8 233.3 L 1130.0 232.5" fill="none" stroke="#1F2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 90.0 243.4 L 151.2 243.1 L 212.4 242.7 L 273.5 242.2 L 334.7 241.6 L 395.9 240.8 L 457.1 240.2 L 518.2 240.1 L 579.4 240.0 L 640.6 239.9 L 701.8 239.2 L 762.9 238.3 L 824.1 236.5 L 885.3 235.7 L 946.5 235.2 L 1007.6 234.5 L 1068.8 233.3 L 1130.0 231.9" fill="none" stroke="#1F2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="90" cy="243.375" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="151.1764705882353" cy="243.09" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="212.3529411764706" cy="242.71" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
@@ -64,12 +64,12 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 <circle cx="946.4705882352941" cy="235.205" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="1007.6470588235294" cy="234.54" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="1068.8235294117649" cy="233.305" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
-<circle cx="1130" cy="232.54500000000002" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
-<text x="1120" y="220.54500000000002" text-anchor="end" class="value">1289</text>
+<circle cx="1130" cy="231.88" r="5" stroke="#1F2937" stroke-width="2" fill="#FFFFFF"/>
+<text x="1120" y="219.88" text-anchor="end" class="value">1296</text>
 <text x="90" y="445" class="section">Top 5 repositories by current stars</text>
 <line x1="90" y1="470" x2="116" y2="470" stroke="#2563EB" stroke-width="2.4"/>
 <circle cx="103" cy="470" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
-<text x="125" y="474" class="tick">ko-lesson (811)</text>
+<text x="125" y="474" class="tick">ko-lesson (815)</text>
 <line x1="266" y1="470" x2="292" y2="470" stroke="#CA8A04" stroke-width="2.4" stroke-dasharray="10 6"/>
 <rect x="275" y="466" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
 <text x="301" y="474" class="tick">FlutterCppWangWangPhone (178)</text>
@@ -78,7 +78,7 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 <text x="580.6" y="474" class="tick">GradeInquiry4SZU (97)</text>
 <line x1="766" y1="470" x2="792" y2="470" stroke="#65A30D" stroke-width="2.4" stroke-dasharray="2 5"/>
 <polygon points="779,465 774,470 779,475 784,470" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
-<text x="801" y="474" class="tick">study-buddy (82)</text>
+<text x="801" y="474" class="tick">study-buddy (85)</text>
 <line x1="90" y1="495" x2="116" y2="495" stroke="#DB2777" stroke-width="2.4" stroke-dasharray="12 4 2 4"/>
 <path d="M 99 495 H 107 M 103 491 V 499" stroke="#DB2777" stroke-width="2.4" fill="none"/>
 <text x="125" y="499" class="tick">XSJDeveloperGuide (23)</text>
@@ -109,7 +109,7 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 <line x1="1130" y1="680" x2="1130" y2="686" class="axis"/>
 <text x="1130" y="705" text-anchor="middle" class="tick">2026-12-16</text>
 <text x="25" y="601.5" text-anchor="middle" transform="rotate(-90 25 601.5)" class="axis-label">Stars</text>
-<path d="M 90.0 562.6 L 151.2 562.3 L 212.4 561.8 L 273.5 561.5 L 334.7 561.0 L 395.9 560.2 L 457.1 559.6 L 518.2 559.4 L 579.4 559.3 L 640.6 559.1 L 701.8 558.6 L 762.9 557.9 L 824.1 556.1 L 885.3 555.2 L 946.5 554.9 L 1007.6 554.2 L 1068.8 553.5 L 1130.0 552.7" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 90.0 562.6 L 151.2 562.3 L 212.4 561.8 L 273.5 561.5 L 334.7 561.0 L 395.9 560.2 L 457.1 559.6 L 518.2 559.4 L 579.4 559.3 L 640.6 559.1 L 701.8 558.6 L 762.9 557.9 L 824.1 556.1 L 885.3 555.2 L 946.5 554.9 L 1007.6 554.2 L 1068.8 553.5 L 1130.0 552.0" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="90" cy="562.564" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="151.1764705882353" cy="562.25" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="212.3529411764706" cy="561.779" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
@@ -127,7 +127,7 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 <circle cx="946.4705882352941" cy="554.871" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="1007.6470588235294" cy="554.2429999999999" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
 <circle cx="1068.8235294117649" cy="553.458" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
-<circle cx="1130" cy="552.673" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
+<circle cx="1130" cy="552.045" r="4" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
 <path d="M 90.0 652.8 L 151.2 652.8 L 212.4 652.8 L 273.5 652.8 L 334.7 652.5 L 395.9 652.5 L 457.1 652.4 L 518.2 652.4 L 579.4 652.4 L 640.6 652.4 L 701.8 652.2 L 762.9 652.2 L 824.1 652.2 L 885.3 652.2 L 946.5 652.2 L 1007.6 652.2 L 1068.8 652.1 L 1130.0 652.1" fill="none" stroke="#CA8A04" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
 <rect x="86" y="648.839" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
 <rect x="147.1764705882353" y="648.839" width="8" height="8" stroke="#CA8A04" stroke-width="2" fill="#FFFFFF"/>
@@ -166,7 +166,7 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 <polygon points="1007.6470588235294,659.771 1002.6470588235294,668.771 1012.6470588235294,668.771" stroke="#EA580C" stroke-width="2" fill="#FFFFFF"/>
 <polygon points="1068.8235294117649,659.771 1063.8235294117649,668.771 1073.8235294117649,668.771" stroke="#EA580C" stroke-width="2" fill="#FFFFFF"/>
 <polygon points="1130,659.771 1125,668.771 1135,668.771" stroke="#EA580C" stroke-width="2" fill="#FFFFFF"/>
-<path d="M 90.0 673.9 L 151.2 673.9 L 212.4 673.7 L 273.5 673.2 L 334.7 672.9 L 395.9 672.5 L 457.1 672.3 L 518.2 672.3 L 579.4 672.3 L 640.6 672.3 L 701.8 671.8 L 762.9 671.2 L 824.1 670.0 L 885.3 669.5 L 946.5 669.2 L 1007.6 668.7 L 1068.8 667.6 L 1130.0 667.1" fill="none" stroke="#65A30D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<path d="M 90.0 673.9 L 151.2 673.9 L 212.4 673.7 L 273.5 673.2 L 334.7 672.9 L 395.9 672.5 L 457.1 672.3 L 518.2 672.3 L 579.4 672.3 L 640.6 672.3 L 701.8 671.8 L 762.9 671.2 L 824.1 670.0 L 885.3 669.5 L 946.5 669.2 L 1007.6 668.7 L 1068.8 667.6 L 1130.0 666.7" fill="none" stroke="#65A30D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
 <polygon points="90,668.877 85,673.877 90,678.877 95,673.877" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
 <polygon points="151.1764705882353,668.877 146.1764705882353,673.877 151.1764705882353,678.877 156.1764705882353,673.877" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
 <polygon points="212.3529411764706,668.72 207.3529411764706,673.72 212.3529411764706,678.72 217.3529411764706,673.72" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
@@ -184,7 +184,7 @@ text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 <polygon points="946.4705882352941,664.167 941.4705882352941,669.167 946.4705882352941,674.167 951.4705882352941,669.167" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
 <polygon points="1007.6470588235294,663.696 1002.6470588235294,668.696 1007.6470588235294,673.696 1012.6470588235294,668.696" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
 <polygon points="1068.8235294117649,662.597 1063.8235294117649,667.597 1068.8235294117649,672.597 1073.8235294117649,667.597" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
-<polygon points="1130,662.126 1125,667.126 1130,672.126 1135,667.126" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
+<polygon points="1130,661.655 1125,666.655 1130,671.655 1135,666.655" stroke="#65A30D" stroke-width="2" fill="#FFFFFF"/>
 <path d="M 90.0 676.4 L 151.2 676.4 L 212.4 676.4 L 273.5 676.4 L 334.7 676.4 L 395.9 676.4 L 457.1 676.4 L 518.2 676.4 L 579.4 676.4 L 640.6 676.4 L 701.8 676.4 L 762.9 676.4 L 824.1 676.4 L 885.3 676.4 L 946.5 676.4 L 1007.6 676.4 L 1068.8 676.4 L 1130.0 676.4" fill="none" stroke="#DB2777" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 4 2 4"/>
 <path d="M 86 676.389 H 94 M 90 672.389 V 680.389" stroke="#DB2777" stroke-width="2.4" fill="none"/>
 <path d="M 147.1764705882353 676.389 H 155.1764705882353 M 151.1764705882353 672.389 V 680.389" stroke="#DB2777" stroke-width="2.4" fill="none"/>
