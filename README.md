@@ -59,7 +59,7 @@ I'm Liunian. I tend to start from something small and concrete: a lecture deck n
 
 **总 Star 数 · Total stars:** `1296` &nbsp;|&nbsp; **公开项目 · Public repositories:** `32`
 
-**更新日期 · Updated:** `2026-12-16`（北京时间 · Asia/Shanghai）
+**更新日期 · Updated:** `2026-12-17`（北京时间 · Asia/Shanghai）
 
 | 项目 · Repository | Stars |
 |:---|---:|
